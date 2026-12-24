@@ -1,0 +1,52 @@
+name: render-sandboxes
+version: 0.1.0
+manifest_version: 2
+description: Run Hermes terminal, file and code tools in a Render Sandbox that keeps its files and processes between turns.
+author: patrickatrender
+license: MIT
+homepage: https://github.com/patrickatrender/hermes-render-sandboxes
+kind: backend
+requires_hermes: ">=1.0.6"
+platforms: [linux, macos]
+requires_env:
+  - name: RENDER_API_KEY
+    description: Render API key, used by Hermes on this machine and never sent into the sandbox
+    url: https://dashboard.render.com/settings#api-keys
+    secret: true
+  - name: RENDER_WORKSPACE_ID
+    description: ID of the Render workspace that owns and pays for the sandboxes (tea-...)
+python_dependencies:
+  - "render>=1.16.0,<1.17"
+config_schema:
+  plan:
+    type: str
+    default: "1c-2g"
+    description: Sandbox size, such as 1c-2g, 2c-4g, 4c-8g or 8c-16g.
+  sandbox_group:
+    type: str
+    default: ""
+    description: Sandbox group ID (sbg-...). Empty uses the workspace default.
+  image:
+    type: str
+    default: ""
+    description: Name or ID of an image imported into the sandbox group. Empty uses Render's base image.
+  snapshot:
+    type: str
+    default: ""
+    description: Name or ID (snp-...) of a snapshot to start from. Cannot be combined with image.
+  network_policy:
+    type: str
+    default: ""
+    description: allow-all, deny-all, or empty for the workspace default. Ignored when allowed_domains is set.
+  allowed_domains:
+    type: list
+    default: []
+    description: Allow outbound traffic to these domains only.
+  idle_timeout_seconds:
+    type: int
+    default: 900
+    description: Render suspends the sandbox after this many idle seconds.
+  lifetime_seconds:
+    type: int
+    default: 604800
+    description: Render deletes the sandbox and its files this many seconds after creation. 0 means never.

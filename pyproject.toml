@@ -1,0 +1,13 @@
+[project]
+name = "hermes-render-sandboxes"
+version = "0.1.0"
+description = "Render Sandboxes terminal backend for Hermes Agent"
+requires-python = ">=3.11"
+# 1.17 needs websockets>=17.4, which conflicts with the version Hermes pins.
+dependencies = ["render>=1.16.0,<1.17"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Without confcutdir pytest imports the plugin's root __init__.py as a test package.
+addopts = "--import-mode=importlib --confcutdir=tests"
+markers = ["live: creates short-lived, billed Render sandboxes"]
